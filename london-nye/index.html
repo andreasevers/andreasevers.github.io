@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lynn's New Year</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14102B;--bg2:#1E1840;--card:#251E4D;--line:#3A3270;--ink:#F5F1FF;--muted:#B6AEDB;
+  --gold:#E8C77A;--gold2:#F6E3B4;--rose:#F0A8C0;--lock:#2B2458;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+  background:radial-gradient(120% 60% at 80% -10%,#3B2A6E 0%,transparent 60%),var(--bg);min-height:100vh}
+.wrap{max-width:540px;margin:0 auto;padding:0 18px 40px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;margin:0}
+header{padding:34px 0 18px;position:relative}
+header .kick{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+header h1{font-size:40px;line-height:1.05;margin-top:8px}
+header p{color:var(--muted);margin:10px 0 0}
+.stars{position:absolute;right:-6px;top:18px;width:120px;height:120px;opacity:.85}
+@media (prefers-reduced-motion:no-preference){.tw{animation:tw 3s ease-in-out infinite}.tw:nth-child(2){animation-delay:1s}.tw:nth-child(3){animation-delay:2s}@keyframes tw{0%,100%{opacity:.3}50%{opacity:1}}}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 18px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);margin:0 -18px;padding:0 10px;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:none;border:0;color:var(--muted);font:600 15px/1 "Figtree",sans-serif;padding:15px 10px 13px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--ink);border-bottom-color:var(--gold)}
+nav button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+section{padding-top:22px}
+section h2{font-size:28px}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 16px}
+.brief{background:linear-gradient(160deg,#3A2C6A,#251E4D);border:1px solid #5A4A9A;border-radius:18px;padding:14px 16px;margin-bottom:18px}
+.brief h3{font-size:19px;color:var(--gold2);margin-bottom:6px}
+.brief p{margin:8px 0}
+.brief b{color:var(--gold2)}
+.brief.locked{background:var(--lock);border-style:dashed;border-color:var(--line)}
+.brief.locked p{color:var(--muted)}
+.pack ul{margin:0;padding:0;list-style:none}
+.pack li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative}
+.pack li:first-child{border-top:0}
+.pack li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.pack li b{color:var(--gold2)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:52px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.it{display:grid;grid-template-columns:44px 1fr;gap:0 22px;padding:7px 0;position:relative}
+.it::before{content:"";position:absolute;left:46px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.it.lk::before{border-color:var(--muted);border-style:dashed}
+.it .t{text-align:right;padding-top:12px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.it .t small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px}
+.c h3{font-family:"Figtree",sans-serif;font-weight:700;font-size:16.5px;line-height:1.3}
+.c p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.lk .c{background:var(--lock);border-style:dashed}
+.lk .c h3{display:flex;gap:8px;align-items:center;color:var(--rose);font-weight:600}
+.lk .c h3 svg{flex:0 0 16px}
+.lk .c .when{font-size:13px;color:var(--muted);margin-top:6px}
+.new{display:inline-block;font-size:11.5px;font-weight:700;color:#1B1440;background:var(--gold);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+@media (prefers-reduced-motion:no-preference){.fresh .c{animation:glow 1.2s ease-out 1}@keyframes glow{from{box-shadow:0 0 0 0 rgba(232,199,122,.7)}to{box-shadow:0 0 0 14px rgba(232,199,122,0)}}}
+.note{color:var(--muted);font-size:13px;margin-top:22px}
+.pv{background:#4A1F3A;border:1px solid #8A3A6A;border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:14px;display:grid;gap:8px}
+.pv input{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+.pv .row{display:flex;gap:8px;flex-wrap:wrap}
+.pvtag{margin-top:8px;font-size:12.5px;font-weight:700;color:#1B1440;background:var(--rose);border-radius:8px;padding:2px 8px;display:inline-block}
+.pvlist{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}
+.pvlist b{color:var(--gold2);font-variant-numeric:tabular-nums}
+.pv summary{cursor:pointer;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;background:var(--gold);color:#1B1440;font-weight:700;border-radius:999px;padding:11px 18px;box-shadow:0 6px 24px rgba(0,0,0,.4);cursor:pointer;max-width:90vw;text-align:center}
+.hl .c,.brief.hl{outline:3px solid var(--gold);outline-offset:3px;border-radius:16px}
+.mod{position:fixed;inset:0;z-index:30;background:rgba(10,7,28,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:22px}
+.mod .box{width:100%;max-width:440px;background:linear-gradient(160deg,#3F2F76,#231C4A);border:1px solid var(--gold);border-radius:22px;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.mod .k{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.mod h2{font-size:28px;line-height:1.15;margin:8px 0 6px}
+.mod .tm{color:var(--gold2);font-weight:700;font-variant-numeric:tabular-nums}
+.mod p{color:var(--ink);margin:10px 0 0}
+.mod .lockt{color:var(--rose)}
+.mod button{margin-top:18px;width:100%;font:700 16px "Figtree",sans-serif;background:var(--gold);color:#1B1440;border:0;border-radius:12px;padding:13px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.mod .box{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}}
+.pv button{font:600 13px "Figtree",sans-serif;background:var(--gold);color:#1B1440;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="stars" viewBox="0 0 120 120" aria-hidden="true"><g fill="#E8C77A"><path class="tw" d="M90 14l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="tw" d="M40 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="tw" d="M100 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>
+    <div class="kick">For Lynn</div>
+    <h1>Four days in London</h1>
+    <p>Wednesday 30 December to Saturday 2 January. The plan reveals itself as we go. All times are London time unless marked.</p>
+  </header>
+  <div id="pv"></div>
+  <div class="status">
+    <div class="stat"><b id="clock">--:--</b><span>now in London</span></div>
+    <div class="stat"><b id="next">--</b><span id="nextl">until the next surprise</span></div>
+  </div>
+  <nav id="tabs" aria-label="Sections"></nav>
+  <main id="main"></main>
+  <p class="note">Peeking at the page source spoils the fun. Each surprise opens at its own time, on its own.</p>
+</div>
+<script>
+{
+const D={"packing": "<ul>\n<li><b>Passport</b>, and your <b>UK ETA</b> approved before we leave</li>\n<li><b>Closed flats</b> or warm boots, a <b>long, elegant, warm coat</b>, scarf, gloves and a hat</li>\n<li><b>A tote bag or holdall</b>, not a backpack, big enough for heels</li>\n<li><b>Two glam evening outfits, one of them your green Cult Gaia dress.</b> Wednesday night we go out dancing. Thursday we dress up for New Year's Eve and La La Land. The Monica suits both, so it's your call: wear it one night and bring something else glam for the other, or wear it twice. Plus heels, and shoes you can dance in for two hours</li>\n<li><b>Two smart-casual outfits</b> and comfortable walking shoes</li>\n<li><b>Running kit</b> for a cold morning</li>\n<li><b>Swimwear</b> if you want the hotel pool, and gym kit if you like</li>\n<li><b>Phone charger, power bank</b> and a <b>UK plug adapter</b></li>\n<li>A small umbrella</li>\n</ul>", "days": [{"id": "wed", "label": "Wed 30", "title": "Wednesday 30 December", "briefAt": "2000-01-01T00:00:00Z", "brief": "WxVbTwcTORgOSBJFQhdXUF9HUBFBG1sNGnJXWwAMBB1FWQcUAAQcEGVSRwkAEhNIThEKQFcQU0NHVVNJVh1ARUpdDDoOR1lZB00qWBofDFkSAR4XBgkJUwFMF1kQQ0ZZXhcGBwoGEQ1fTl8ZBwoOGAVbRQAITBwNRU5TQ0dWC0URGwRZTg4KX1lDElEIF0USCw0PHxFIQF5dWAlFBAdFWQYcRVlaVVNDFQBLUyZCAx8KX0ZRUFsCRRYbCkgdQ0VZWlVAUkcMFlMWQgMcRVpTXFleCQJLT0pdUHNZXQwMUAkoEBEVDFlOS0kNUVhTWQAARRIRDRoRAA1aX0ZSC0UEAQpYAB1FHAUKBgJdWUoRWw0XFhBfEl9HQwEMEVMDQhxZBA1cWVVfE0UKFUVJDxcGRFxXHhcQDQwQDUgYHBcNXV5XFx4KEFMVRA0SAEkSVl1FRxEKHQxKBg1LDWVVU0VHFg0cAF5OAApYElNTWUcBBB0GSE4QCwMSeUYXAAARAEVaDwsIDVteQV4DAElTFkJOCg5EQhBGXwJFDRYEWxdZCUxLVUBES0UHBhENDAsMQ1UQUxcECgQHRUsBC0VZWlUSQAYcRQcNSBwcSxEdQAw=", "items": [{"t": "06:40", "tz": "B", "at": "2000-01-01T00:00:00Z", "teaser": "", "x": "HEcRGhFBC1tfDRBlUFIVRREcRWoLFxEAYVlcQ0o1DBYRSBwKSQ1GQlNeCUUEB0UdWUNVHRAcEhUDABESDEFMQ0UPZlhXWUcRDRZFHVlDVR0SREBWDgtFBwoNLAsQXkFVXkRKKAwXDAFOGBdfW0ZbWQBFVURfH1lVRUxcVBJHBhYWAwpfGlkGQlxEQFgLS0cO"}, {"t": "08:57", "tz": "B", "at": "2000-01-01T00:00:00Z", "teaser": "", "x": "HEcRGhFBC1tfDRB1R0UIFhESFw0aFkVhXV5WWAlHSVNHSQsNBEReEggXRSQXAQxbCwpFfkYQYlYJBhcSFg1eQF8YBRB+WAkBCh1FWQcUAAMSdkBYCkUNFhdIThYLARJRXltHEQweAF5OGBdIEnxdWQMKC1MRRAMcSQ1dXlcXDwoQAUVPCxEMQ1YQcFILAgwGCANOLQ1IElhdQwIJRRoWDQcXRVlaVRJEEwQRGgpDThsQRF5UW1kAS0cO"}, {"t": "10:15", "tz": "L", "at": "2026-12-30T10:00:00Z", "teaser": "The first stop is a five-minute walk away. Come hungry.", "x": "HEcRGhFBC1tfDRByQEIJBg1TBFlOPQxeWl9dWkcuDB0CCh1ZJl9dQ0EVS0VHFwBZDxAJDwgQEHUGBgodRUMPGAsNQF9eWxRFBB0BDQ0RBEQeEFtZRwRFAQBeGhYXSFYQQFYOCRISHA0JFgpJQRBBXwIBRRcXSB0KAEkSRUIXBhZFEkUcV0pVXhJyXVoFBBxTBkwIJRAdAlULGUUY"}, {"t": "11:30", "tz": "L", "at": "2026-12-30T11:10:00Z", "teaser": "Thirty minutes that are only about you.", "x": "HEcRGhFBC1tfDRBxEloOCwxTFUgKEAZYQFUSVhNFIAoATg8XAVQeEGFDRzUEHQZfDwpHARISVlITBAwfRxdOWyNfV0NaFxMKAABFTwsfCl9XEHxSEEU8FgRfSQpFaERVHBczDQwBEVROFAxDR0RXREtFFxoCRRpZDUhAVRJeCUURGwANHQ0EWVtfXBlFGA=="}, {"t": "13:00", "tz": "L", "at": "2026-12-30T12:55:00Z", "teaser": "The afternoon is in the West End. Dress like it.", "x": "HEcRGhFBC1tfDRBzU1UGFwAHSQ0PDUVZWlUSfA4RRTgEWU46CVhQEh4XRQEABwREAltfDRBkWlJHNQkSHEUBDBZIEmRaUgYRFxZFRB1ZF0hQRVtbE0UEAEVMTkhcHgJDEnUCFwkaCw0NFRBPHBBlUkcCClMMQ04cBF9eSRJRCBdFFxdEABIWDUVYW1sCRQESC04LCxYNQlVAUQgXCFMMQ04NDUgSUlNFFElFBw1IAFkRRVcQQV8IEkUSEQ1fTV8dAhBURQgIRQcNSE4fF0JcRBJFCBJFHAMNGhEADXZCV0QURSYaF04CHEsNYlhdWQIWRRQAWU4YRV5GWVFcAhdFHBNIHFkRRVcQUVYKABcSRUwaWRFFVxBWWAgXS1EY"}, {"t": "17:45", "tz": "L", "at": "2026-12-30T16:45:00Z", "teaser": "Back to the hotel for a quick change.", "x": "HEcRGhFBC1tfDRBzWlIEDkUaCw0PFwENUVhTWQAARRoLWQFZClhGVltDR1dHX0UPChwRTFtcEA1HRyoGFw0cFgpAElFGFxMNAFM2WU4pBENRQlNERzcAHQREHQoEQ1FVHBcvBAkVRUwAWQ1CR0IeFxMNAB1FQhsNRUxVUVtZSUcY"}, {"t": "19:45", "tz": "L", "at": "2026-12-30T19:00:00Z", "teaser": "Tonight you'll want shoes you can dance in.", "x": "HEcRGhFBC1tfDRBxcHUmRTMcHEwJHEkNXV4SQw8ARRcEQw0cRUteX11FRUlFUQFIGhgMQRAKEhUzDQBTJG8sOEVsQFVcVkcMC1MRRQtZKkFLXUJeBEU1EhdGQFkhQl1CQRcIFQAdRUwaWVQVCAACG0cBDB0LSBxZBENWEFMXAxcMHQ4NGhEAX1ccEkQPChJTBFlOSFwXBgUcFyoECB4EDQMQBAMQTQ=="}]}, {"id": "thu", "label": "Thu 31", "title": "Thursday 31 December", "briefAt": "2026-12-30T22:30:00Z", "brief": "WxVbTwcTORgOSBJFQhdXXV9DVQNSVgcTEnJAUgYOAxIWWU4YEQ0CCAgEV0lFBAANAhwEW1cQU0NHVVxJVxhAWSpdRlldWQYJRRQcQE4fF0JfEAIAXVZVUwxLTgAKWBJWV1ILRQkaDkhOEBEDDh9CCW1ZFU1ZT1A2EFlUWUYXVklFHgpfABALSggMHVVZRRISF0BOGAtJElNdWgEKFwcETwIcSw1lUV5cDgsCUxZFARwWARJREkAGFwhTBkIPDUkNVVxdQQIWSVMEDQYYEQMSZ1cXBhcAUwpYGgoMSVcQW1lHEQ0WRU4BFQENVF9AFwZFAxYSDQYWEF9BHg4YF1tvTxUTUhtbYkdEVF4TRVdfRU4GGAtKVxBTQ0cRDRZFRQENAEESUUBYEgsBU1QZVE1VFw4fUAlHARcWFl4LHUVYQhBUWBVFKxYSDTccBF8VQxJyEQBJUwxDTg0NSBJfR0MBDBFTHEIbWRVEUVtXU0cDCgFFWQEXDEpaRBwXLwAAHxYBTg4MWVoQS1gSF0UfCkMJVUVIXlVVVgkRSVMSTBwURU5dUUYXCBMAAUVEGldZAkIOOAsXW1kRW28LHwpfVxBFUkcJABITSE4YEQ0DBQgDV19ZXAcTTgkETlkQRl8CRREcEUhOGwRKEkdbQw9FHBwQX04aCUJBVVYXAQkEBxYBTgoGTEBWHhcACQoFAF5OGAtJElhTQ0lFMhZFWgEXQlkSUlcXBQQGGEVMGlkRRVcQWlgTAAlTEEMaEAkNXlFGUklFKxxFTw8aDl1TU1kXEwoLGgJFGldZAkIO", "items": [{"t": "08:30", "tz": "L", "at": "2026-12-30T22:30:00Z", "teaser": "", "x": "HEcRGhFBC1tfDRByQFIGDgMSFllOGBENRlhXFw8KERYJD0JZR0lXRFNeC0dfU0dkAFkRRVcQcFgIDgwdAg0hHwNEUVUSBl9TXF9FWQYcRV5GUUZeCAtCAEVCAh1Fe1tTRlgVDAQdRVkHGg5IRhBaVgsJS1EY"}, {"t": "10:00", "tz": "L", "at": "2026-12-31T09:20:00Z", "teaser": "We're heading west. Bring your wishlist.", "x": "HEcRGhFBC1tfDRB4U0UVCgEASQ0aFkVLW15WFx4KEAFFXgYWAF4QHBIVAwAREgxBTENFD3ZfXUUURQoDAENOGBENAwAIB1dLRSANQgsKRUtbQkFDS0URGwANHBwWWRJfVBcTDQBTCEIcFwxDVRBWUhcACxcWDQEXRUVdRxJRBhYRUxJITh8MQ1YQRl8CCEtRGA=="}, {"t": "11:00", "tz": "L", "at": "2026-12-31T10:45:00Z", "teaser": "Wrap up warm. The next few hours are outside.", "x": "HEcRGhFBC1tfDRBnW1kTABdTMkIAHQBfXlFcU0tFLQoBSE4pBF9ZEh4XRQEABwREAltfDRBiW1MCFklTBA0NFgZGRlFbW0cEEVMEDQwYFw1RUUBBAgFFFRdCA1kMTlcQU0NHSFRDOVheSQcdcRwSQw8ART4ESgcaBEESeVFSRy4MHQJJARRJDUZYVxcgDAQdEQ05EQBIXhBFXhMNRRUEXhpZEV9TU1kbRwQLF0VMThsXTEZHR0UUEUUVCl9OFRBDUVgcFRo="}, {"t": "14:40", "tz": "L", "at": "2026-12-31T14:00:00Z", "teaser": "Back to the hotel to rest.", "x": "HEcRGhFBC1tfDRBiV0QTRQQdAQ0KCwBeQRBHR0VJRVEBSBoYDEEQChIVJgtFGwpYHFkRQhJCV0QTSUUHDUgAWQxDRl8STggQF1MrSBlZPEhTQhVERyATFkVCGw0DREYeEmIFABdTBFlOSFAXBgAcFRo="}, {"t": "16:30", "tz": "L", "at": "2000-01-01T00:00:00Z", "teaser": "", "x": "HEcRGhFBC1tfDRB0W1kJABdTBFlOOgpJUxwSQw8AC1MpTE41BA1+UVxTRwwLUyZCABoAX0YSHhdFAQAHBEQCW18NEHFGFxMNAFM3QhcYCQ1zXFBSFRFFOwRBAldFeVpCV1JHBgoGF14LCkVMXFQSdA8ECAMESgAcRUxGEHFYAwRJUxFFCxdFWVpVElEOCQhTEkQaEUVMElxbQQJFCgEGRQsKEV9TEFNDR1RdSVUdQFsY"}, {"t": "20:45", "tz": "L", "at": "2026-12-31T20:40:00Z", "teaser": "A quick change before the next part of the night.", "x": "HEcRGhFBC1tfDRBzWlYJAgBTA0IcWRFFVxBRWAsBR19FDwocEUxbXBANR0cjHwRZHVkKQx4QWlICCRZTDEMaFkVZWlUSQwgRAF1Ffg0YF0seEFVbCBMAAEVMAB1FRVNEElgJS0UyC0lOGEVeR0JCRQ4WAFMDXwEURUBLEFBWAF9FFQlICxoAAF5ZXFIDRREaAkUaCkkNQV8STggQRQARTBdZEkxAXRwVGg=="}, {"t": "21:30", "tz": "L", "at": "2026-12-31T21:30:00Z", "teaser": "We're not going home yet. Midnight has plans.", "x": "HEcRGhFBC1tfDRBkWlJHKwAERXQLGBcNVFlAUhAKFxgWDQEXRXpTRFdFCwoKUydfBx0CSBAcEhUDABESDEFMQ0UPYllcXEc/Ch0AAU4eBFlXEAQbRxcMFA1ZThYLDUZYVxcVDBMWFw0ZEBFFEkRaUkcpCh0BQgBZIFRXEFtZRwMXHAtZThYDDUdDHBclDAJTJ0gAWQZCR15GREcQFlMMQ04YEQ1fWVZZDgINB0sNLxsKWEYQRl8VAABTDUIbCxYNXUVGRA4BAF9FXgFZFllTSRJABhcIXUdQ"}]}, {"id": "fri", "label": "Fri 1", "title": "Friday 1 January", "briefAt": "2027-01-01T01:25:00Z", "brief": "WxVbTwcTORgOSBJFQhdXXV9CUANSVgcTEnJAUgYOAxIWWU4YEQ0CCAgDUklFBAANAhwEW1cQU0NHVFVJVR1OGAtJEl9cWx5FBhwISE4bBE5ZEFNFCBALF0UfX0NWHRwMHUdZb1kDWxEMRypDVxBdQhMDDAdFSwELRVlaVRJADwoJFkVJDwBfER1SDBcUCAQBEQ0LFwpYVVgSUQgXRRJFQwcaAA1WWVxZAhdJUxJMHBRFSFxfR1APRQMcFw0PWRZYXENXQ0cKEAcWRAocSw1xX19RCBcREgdBC1kWRV1VQRtHEQ0WF0hOEBYNUxBeWBNFChVFWg8VDkRcVxwXMxcKBhZIHApFWl1CWRcFABYHXw0PDUVCXFUSRwgMCwdFVAEMQkFeEFBSRwYJGghPBxcCDVteRlhHBEUfClpOCgBMRh4OGBdbb08VEywLDENVEFMXEAQXHkVOARgRDVNeVhcACQoFAF5ARUpdDA==", "items": [{"t": "08:45", "tz": "L", "at": "2027-01-01T01:25:00Z", "teaser": "", "x": "HEcRGhFBC1tfDRByQFIGDgMSFllOGBENRlhXFw8KERYJD0JZR0lXRFNeC0dfU0dsTgoJQkUQQUMGFxFTEUJODQ1IEklXVhVLRw4="}, {"t": "10:40", "tz": "L", "at": "2027-01-01T10:38:00Z", "teaser": "Something made by hand, one frame at a time.", "x": "HEcRGhFBC1tfDRBnW1sDEgocAQ0PDUVZWlUScwIWDBQLDSMMFkhHXRAbR0cBFhFMBxVHFxISYkUIFRZfRV0bCRVIRkMSVgkBRR4MQwcYEVhAVRJEAhEWUwNfARRFYXN5eXZAFkUdAFpOChFCQh1fWBMMCh1FSwcVCAESWVwXBkUHBgxBChALShJHW0MPRQRTFloBFhVEXFcSVAgVFRYXDRwWCksSVkBYCkVUSlMfQFsY"}, {"t": "13:30", "tz": "L", "at": "2027-01-01T12:45:00Z", "teaser": "Lunch is Italian.", "x": "HEcRGhFBC1tfDRB8R1kEDUUSEQ0mGBdfSxdBFywLDBQNWR0bF0RWV1cVS0VHFwBZDxAJDwgQEHALBAgcF0IbCkVkRlFeXgYLSVMXRAkREQ1QVVpeCQFFOwRfHBYBXhwQZkUeRQRTJ0gCFQxDWx4QSg=="}, {"t": "15:30", "tz": "L", "at": "2027-01-01T15:28:00Z", "teaser": "Be up high when the sun sets at 16:01.", "x": "HEcRGhFBC1tfDRBjR1kUABFTA18BFEVZWlUSZAwcRTQEXwocCw8eEBBTAhEEGgkPVFlHbBJXU0UDAAtTCkNODQpdEl9UFxMNAFMyTAISDEgfZFNbDAwAUxFCGRwXARIDBxcBCQocF15ODBUBEkdbQw9FERsADRkRCkFXEF1RRykKHQFCAFkHSF5fRRlFGA=="}, {"t": "16:40", "tz": "L", "at": "2027-01-01T16:22:00Z", "teaser": "Next, a little speed.", "x": "HEcRGhFBC1tfDRBiU1QOCwJTBFlOP1QNc0JRVgMAR19FDwocEUxbXBANR0ctFgRJTg0KDVpVU1NLRQwdRWsBCwhYXlESBkcWDB4QQQ8NCl9BHhJjDxcAFkVfDxoAXhwQflgUABdTB1gXCkVZWlUSWQIdEVMBXwcXDgMQTQ=="}, {"t": "18:00", "tz": "L", "at": "2027-01-01T17:32:00Z", "teaser": "Candlelight and voices.", "x": "HEcRGhFBC1tfDRB+V0BHPAASFwodWSFMSxBTQ0cRDRZFYh4cF0wQHBIVAwAREgxBTENFD3NeEl8IEBdTCktODQ1IEl1dRBNFAxIIQhsKRUxAWVNERwccUwZMAB0JSF5ZVV8TRQwdRX4aWTVMR1wVREcmDQYXTgZVRW5dRldZE0UiEhdJCxdJDUZYVxcmBhEcF15JWSZFR0JRX0lFIwEKQxpZFkhRRFtYCUUWFgRZHVdFY1dDQUIJRQEcF0APWRFCElZbWQ4WDV1HUA=="}, {"t": "19:00", "tz": "L", "at": "2027-01-01T19:00:00Z", "teaser": "A short walk in the lights.", "x": "HEcRGhFBC1tfDRBkWlJHJgoFAEMaWSJMQFRXWUcmDQEMXhoUBF4SREBSAkdJU0dJCw0ERF4SCBdFMQ0WRX0HGB9XUxBGRQIARRILSU4NDUgSXVNFDAARUwlECRERXhwSTw=="}, {"t": "19:30", "tz": "L", "at": "2027-01-01T19:16:00Z", "teaser": "Dinner is up on a roof.", "x": "HEcRGhFBC1tfDRB0W1kJABdTBFlOKjB+enlhdionJFMmQhgcC1kSd1NFAwALUUkNTB0AWVNZXhVdRUc5BF0PFwBeVxwSdRUEHxoJRA8XRUxcVBJnAhcQBQxMAFVFQlwQRl8CRRccCktOFgMNRlhXFyQKExYLWU4+BF9WVVwXCgQXGABZQlkQQ1ZVQBcGRQIfBF4dWRdCXVYcFRo="}]}, {"id": "sat", "label": "Sat 2", "title": "Saturday 2 January", "briefAt": "2027-01-01T21:30:00Z", "brief": "WxVbTwcTORgOSBJFQhdXUl9GVQNSVgcTEnESWggXCxoLSk4LEEMSRF1QAhENFhcNDw1FHQoKAwJLRQQRClgaWQRDElhdQhVLWVwVE2RFFRMOUgx4EhEDGhENX0NZAlAOEkUSCwsaC0pOEgxZElZdRUcERRAKQQpZCEJAXltZAEtZXBUTZEUVEw5SDHgSEQMaEQ1cQ1kCUA4SVAgIAxwXWQ8bCUgSREBWEQAJUwZBAQ0NSEEQVFgVRREbAA0ZGBwNWl9fUklZSgNb", "items": [{"t": "08:15", "tz": "L", "at": "2027-01-01T21:30:00Z", "teaser": "", "x": "HEcRGhFBC1tfDRBxEloIFwsaC0pOCxBDEBwSFQMAERIMQUxDRQ9mWEBYEgINUydBARYIXlBFQE5HBAsXRX8LHgBDRhdBFzcEFxhFWQFZEUVXEEZYF0UKFUV9HBAIX11DVxcvDAkfRUsBC0VZWlUSQQ4AElMKWwsLRWFdXlZYCUlFBw1IAFkHTFFbHBcmBwoGEQ1fSUVGXxwSWBVFBFMWRQELEUhAEAUZUUUOHkVODxcEQRJcXVgXRQwVRVoLWRVfV1ZXRUlHGA=="}, {"t": "09:50", "tz": "L", "at": "2027-01-01T21:30:00Z", "teaser": "", "x": "HEcRGhFBC1tfDRByQFIGDgMSFllCWRVMUVseFwQNABAODQEMEQ8eEBBTAhEEGgkPVFlHD08="}, {"t": "12:04", "tz": "L", "at": "2000-01-01T00:00:00Z", "teaser": "", "x": "HEcRGhFBC1tfDRB1R0UIFhESFw0GFghIEBwSFQMAERIMQUxDRQ9zQkBeEQAWUydfGwoWSF5DH3oOAQxTVBhUSVANcFVeUA4EC1MRRAMcSQ1GWFdZRxENFkVZHBgMQxJEXRcgAAsHRUwAHUVMXBBnVQIXRRsKQAtZBF9dRVxTR1RTSVQdQFsY"}]}]};
+const K="geese-nye-2027";
+const TZ='Europe/London';
+const dec=s=>{const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^K.charCodeAt(i%K.length);return new TextDecoder().decode(u)};
+const preview=/(^|[#&])andreas-preview($|&)/.test(location.hash);
+let sim=null;
+const now=()=>sim!=null?sim:Date.now();
+const fmt=(ms,o)=>new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:TZ},o)).format(new Date(ms));
+const hm=ms=>fmt(ms,{hour:'2-digit',minute:'2-digit',hour12:false});
+const dayLbl=ms=>fmt(ms,{weekday:'short',day:'numeric',month:'short'});
+const open=at=>Date.parse(at)<=now();
+const pvTag=at=>{if(!preview)return '';const t=Date.parse(at);return `<div class="pvtag">${t<Date.parse('2020-01-01')?'Always visible':'Reveals '+dayLbl(t)+' '+hm(t)+' London'}</div>`};
+const lockSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+let tab=null,seen={};
+try{seen=JSON.parse(localStorage.getItem('lynn-seen')||'{}')||{}}catch(e){seen={}}
+
+function defaultTab(){const n=now();const starts={wed:'2026-12-30',thu:'2026-12-31',fri:'2027-01-01',sat:'2027-01-02'};let t='pack';const today=fmt(n,{year:'numeric',month:'2-digit',day:'2-digit'}).split('/').reverse().join('-');for(const d of D.days)if(starts[d.id]===today)t=d.id;return t}
+
+function tabs(){const el=document.getElementById('tabs');const list=[['pack','What to pack'],...D.days.map(d=>[d.id,d.label])];el.innerHTML=list.map(([k,l])=>`<button data-k="${k}" class="${k===tab?'on':''}" aria-pressed="${k===tab}">${l}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;render();window.scrollTo({top:document.getElementById('tabs').offsetTop,behavior:'smooth'})})}
+
+function item(d,it){const isOpen=open(it.at);const tz=it.tz==='B'?'<small>Belgian time</small>':'';if(isOpen){const x=JSON.parse(dec(it.x));const key=d.id+it.t;const atMs=Date.parse(it.at);const fresh=atMs>Date.parse('2026-12-01')&&now()-atMs<3*3600e3;const first=!seen[key];if(!preview&&sim==null){seen[key]=1}return `<li id="${d.id}-${it.t.replace(':','')}" class="it${fresh&&first?' fresh':''}"><div class="t">${it.t}${tz}</div><div class="c"><h3>${x.title}${fresh?'<span class="new">New</span>':''}</h3>${x.detail?`<p>${x.detail}</p>`:''}${pvTag(it.at)}</div></li>`}
+ const at=Date.parse(it.at);return `<li id="${d.id}-${it.t.replace(':','')}" class="it lk"><div class="t">${it.t}${tz}</div><div class="c"><h3>${lockSvg}${it.teaser||'A surprise'}</h3><div class="when">Opens ${dayLbl(at)} at ${hm(at)} London time</div>${preview?`<p>${JSON.parse(dec(it.x)).title}</p>`:''}</div></li>`}
+
+function day(d){const bo=open(d.briefAt);const ba=Date.parse(d.briefAt);const brief=bo?`<div id="${d.id}-brief" class="brief"><h3>Your briefing</h3>${dec(d.brief)}${pvTag(d.briefAt)}</div>`:`<div id="${d.id}-brief" class="brief locked"><h3>Your briefing</h3><p>Wake-up time and what to wear open ${dayLbl(ba)} at ${hm(ba)} London time.</p></div>`;return `<section><h2>${d.title}</h2><p class="sub">${d.items.filter(i=>open(i.at)).length} of ${d.items.length} revealed</p>${brief}<ol class="tl">${d.items.map(i=>item(d,i)).join('')}</ol></section>`}
+
+function status(){const n=now();document.getElementById('clock').textContent=hm(n);const ats=[...D.days.map(d=>Date.parse(d.briefAt)),...D.days.flatMap(d=>d.items.map(i=>Date.parse(i.at)))].filter(a=>a>n).sort((a,b)=>a-b);const el=document.getElementById('next'),l=document.getElementById('nextl');if(!ats.length){el.textContent='All open';l.textContent='Happy New Year';return}const ms=ats[0]-n,d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);el.textContent=d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m} min`;l.textContent='until the next surprise'}
+
+function sched(){const rows=[];D.days.forEach(d=>{rows.push([Date.parse(d.briefAt),d.label+' briefing']);d.items.forEach(i=>rows.push([Date.parse(i.at),d.label+' '+i.t+(i.tz==='B'?' (BE)':'')+': '+JSON.parse(dec(i.x)).title]))});rows.sort((a,b)=>a[0]-b[0]);return rows.map(([t,l])=>`<li><b>${t<Date.parse('2020-01-01')?'Always':dayLbl(t)+' '+hm(t)}</b> ${l}</li>`).join('')}
+function pv(){if(!preview)return;const el=document.getElementById('pv');el.innerHTML=`<div class="pv"><b>Preview for Andreas.</b> Lynn sees the page as it stands at the real time. Try another moment (London time):<input id="pvt" type="datetime-local" value="2026-12-31T10:50"><div class="row"><button id="pvgo">Show this moment</button><button id="pvall">Show everything</button><button id="pvnow">Back to now</button></div><details><summary>All reveal times</summary><ol class="pvlist">${sched()}</ol></details></div>`;
+ const lon=v=>{const p=Date.parse(v+':00Z');return p};
+ document.getElementById('pvgo').onclick=()=>{prevOpen=null;sim=lon(document.getElementById('pvt').value);render()};
+ document.getElementById('pvall').onclick=()=>{prevOpen=null;sim=Date.parse('2027-01-03T00:00:00Z');render()};
+ document.getElementById('pvnow').onclick=()=>{prevOpen=null;sim=null;render()}}
+
+let prevOpen=null;
+function openKeys(){const k=[];D.days.forEach(d=>{if(open(d.briefAt))k.push(d.id+'|brief');d.items.forEach(i=>{if(open(i.at))k.push(d.id+'|'+i.t)})});return k}
+function checkNew(){const k=openKeys();if(prevOpen){const fresh=k.filter(x=>!prevOpen.includes(x));if(fresh.length){const last=fresh[fresh.length-1].split('|'),day=last[0],lk=last[1]==='brief'?'brief':last[1].replace(':','');tab=day;let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent='\u2728 A new surprise just opened. Tap to see it';el.onclick=()=>{el.remove();tab=day;render();modal(day,lk)};try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}}prevOpen=k}
+function render(){checkNew();if(!tab)tab=defaultTab();tabs();status();const m=document.getElementById('main');if(tab==='pack'){m.innerHTML=`<section><h2>What to pack</h2><p class="sub">Everything you need for four days. No spoilers.</p><div class="c pack">${D.packing}</div></section>`}else{m.innerHTML=day(D.days.find(d=>d.id===tab))}try{if(!preview)localStorage.setItem('lynn-seen',JSON.stringify(seen))}catch(e){}}
+function modal(dayId,key){const d=D.days.find(x=>x.id===dayId);if(!d)return;let k='',title='',body='',tm='';if(key==='brief'){const o=open(d.briefAt);k=d.label+' briefing';title=o?'Your briefing':'Your briefing is still locked';body=o?dec(d.brief):`<p>Opens ${dayLbl(Date.parse(d.briefAt))} at ${hm(Date.parse(d.briefAt))} London time.</p>`}else{const it=d.items.find(i=>i.t.replace(':','')===key);if(!it)return;tm=it.t+(it.tz==='B'?' Belgian time':'');if(open(it.at)){const x=JSON.parse(dec(it.x));k=now()-Date.parse(it.at)<3*3600e3?'Just revealed':d.label;title=x.title;body=x.detail?`<p>${x.detail}</p>`:''}else{k='Coming up';title=`<span class="lockt">${it.teaser||'A surprise'}</span>`;body=`<p>Opens ${dayLbl(Date.parse(it.at))} at ${hm(Date.parse(it.at))} London time.</p>`}}
+ document.querySelector('.mod')?.remove();const m=document.createElement('div');m.className='mod';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.innerHTML=`<div class="box"><div class="k">${k}</div><h2>${title}</h2>${tm?`<div class="tm">${tm}</div>`:''}${body}<button>See the whole day</button></div>`;document.body.appendChild(m);const close=()=>{m.remove();const el=document.getElementById(dayId+'-'+key);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2500)}};m.querySelector('button').onclick=close;m.onclick=e=>{if(e.target===m)close()};m.querySelector('button').focus()}
+function deep(){const m=location.hash.match(/^#(wed|thu|fri|sat)-(brief|\d{4})$/);if(!m)return;tab=m[1];render();modal(m[1],m[2])}
+pv();render();deep();window.addEventListener('hashchange',deep);
+setInterval(()=>{status();const before=document.getElementById('main').innerHTML;render()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+}
+</script>
+</body>
+</html>
